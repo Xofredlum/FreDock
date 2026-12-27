@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="Artwork/Banner.png" alt="FreDock Banner">
 </p>
 <p align="center">
@@ -15,7 +15,7 @@
 
 ![Open Source](https://img.shields.io/badge/Open%20Source-Yes-blue?style=for-the-badge)
 
-![Status](https://img.shields.io/badge/Status-Release%20Candidate-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Stable-success?style=for-the-badge)
 
 ![Philosophy](https://img.shields.io/badge/Keep-It%20Simple-5DB7FF?style=for-the-badge)
 
@@ -108,6 +108,8 @@ made faster.
 
 4. Enjoy!
 
+**Upgrading?** Back up your existing `FreDock.ini` and keep it when replacing the executables. FreDock automatically recovers an inaccessible saved window position; your buttons and preferences are retained.
+
 ---
 
 # ⚙ Requirements
@@ -138,9 +140,11 @@ FreDock64.exe
 FreDock32.exe
 FreDock.ini
 FreDock.ico
+ReadMe.txt
 README.md
 CHANGELOG.md
 LICENSE
+Source/
 ```
 
 ---

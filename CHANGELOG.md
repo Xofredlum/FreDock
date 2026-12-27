@@ -1,9 +1,26 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to this project will be documented in this file.
 
 The format is inspired by Keep a Changelog
 and this project follows Semantic Versioning.
+
+---
+
+## [1.4.0] - 2026-12-27
+
+### Fixed
+
+- Recover an accessible window position after minimizing or restarting Windows.
+- Recover invalid saved coordinates, including the Windows minimize sentinel (±32000), and positions on disconnected monitors without resetting clipboard buttons or preferences.
+- Preserve a reachable position when rebuilding the window or saving buttons; legitimate negative coordinates on secondary displays remain supported.
+- Use the primary monitor's work area and screen-pixel geometry for snap placement.
+
+### Changed
+
+- Final 1.4.0 version identification in the splash screen and About dialog.
+- Portable archive includes the original icon, source and license.
+- Upgrade instructions recommend keeping your existing configuration.
 
 ---
 

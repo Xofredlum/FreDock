@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
 
 ;@Ahk2Exe-SetName FreDock
@@ -11,7 +11,7 @@
 ;@Ahk2Exe-SetOrigFilename FreDock.exe
 
 ; ==========================================================
-; FreDock 1.4.0 RC1 - Polish Edition
+; FreDock 1.4.0 - Polish Edition
 ; Modular source architecture
 ;
 ; by Xofredlum
@@ -27,6 +27,7 @@
 #Include Modules\Theme.ahk
 #Include Modules\Metrics.ahk
 #Include Modules\Common.ahk
+#Include Modules\WindowPosition.ahk
 #Include Modules\Splash.ahk
 #Include Modules\Buttons.ahk
 #Include Modules\Clipboard.ahk
@@ -57,6 +58,7 @@ editMode := false
 isSavingIni := false
 
 mainGui := ""
+lastDockPosition := ""
 statusText := ""
 editBtn := ""
 addBtn := ""
@@ -76,6 +78,7 @@ ShowSplash()
 lastIniModified := FileGetTime(iniFile, "M")
 
 BuildGui()
+OnMessage(0x0232, RememberDockAfterMove) ; WM_EXITSIZEMOVE
 ShowMainWindow()
 
 SetTimer WatchIniChanges, 1000

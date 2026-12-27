@@ -1,4 +1,4 @@
-;============================================================
+﻿;============================================================
 ; FreDock - Settings Module
 ;============================================================
 ;
@@ -81,6 +81,11 @@ SaveSettings(settingsGui, newSound, newTop, newSnap, newAppearance, newOpacity) 
     global soundEnabled, alwaysOnTop, snapMode, appearanceMode, opacityPercent
     global iniFile, lastIniModified, mainGui, isSavingIni
 
+    ; Save the free position before enabling a snap mode.
+    if snapMode = "None" && newSnap != "None"
+        SaveWindowPosition()
+    else if snapMode = "None"
+        RememberDockPosition()
     soundEnabled := newSound = 1
     alwaysOnTop := newTop = 1
     snapMode := newSnap
@@ -133,14 +138,14 @@ CancelSettings(settingsGui) {
 ApplySnap() {
     global mainGui, snapMode
 
-    mainGui.GetPos(&x, &y, &w, &h)
-    MonitorGetWorkArea(1, &left, &top, &right, &bottom)
+    w := DockWindowRect(mainGui).W
+    MonitorGetWorkArea(MonitorGetPrimary(), &left, &top, &right, &bottom)
 
     if (snapMode = "Left") {
         mainGui.Move(left + 10, top + 10)
     } else if (snapMode = "Right") {
         mainGui.Move(right - w - 10, top + 10)
     } else if (snapMode = "Top") {
-        mainGui.Move((right - left - w) // 2, top + 10)
+        mainGui.Move(left + (right - left - w) // 2, top + 10)
     }
 }

@@ -1,11 +1,11 @@
-;============================================================
+﻿;============================================================
 ; FreDock - Version Module
 ;============================================================
 
 class App
 {
     static Name    := "FreDock"
-    static Version := "1.4.0 RC1"
+    static Version := "1.4.0"
     static Edition := "Polish Edition"
     static Author  := "by Xofredlum"
     static Credits := "Designed with ChatGPT && Xofredlum"

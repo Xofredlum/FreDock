@@ -1,4 +1,4 @@
-;============================================================
+﻿;============================================================
 ; FreDock - Common Module
 ;============================================================
 
@@ -92,15 +92,10 @@ SaveAllButtonsToIni() {
             })
         }
 
-        ; Preserve current/known window position.
-        windowX := IniRead(iniFile, "Window", "X", "")
-        windowY := IniRead(iniFile, "Window", "Y", "")
-
-        try {
-            mainGui.GetPos(&x, &y, &w, &h)
-            windowX := x
-            windowY := y
-        }
+        ; Save only a reachable, non-minimized position.
+        position := PositionForIniSave()
+        windowX := position.X
+        windowY := position.Y
 
         ; Start from a fresh temporary file.
         try FileDelete tempFile
@@ -170,9 +165,9 @@ SaveWindowPosition() {
             Critical "On"
             isSavingIni := true
             try {
-                mainGui.GetPos(&x, &y, &w, &h)
-                IniWrite x, iniFile, "Window", "X"
-                IniWrite y, iniFile, "Window", "Y"
+                position := PositionForIniSave()
+                IniWrite position.X, iniFile, "Window", "X"
+                IniWrite position.Y, iniFile, "Window", "Y"
                 lastIniModified := FileGetTime(iniFile, "M")
             } finally {
                 isSavingIni := false

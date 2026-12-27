@@ -1,4 +1,4 @@
-# FreDock Roadmap
+﻿# FreDock Roadmap
 
 FreDock follows a simple philosophy:
 

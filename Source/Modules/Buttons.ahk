@@ -1,4 +1,4 @@
-;============================================================
+﻿;============================================================
 ; FreDock - Buttons Module
 ;============================================================
 ;
@@ -279,50 +279,29 @@ RestoreToolHover(hwnd) {
 }
 
 ShowMainWindow() {
-    global mainGui, iniFile, snapMode
-
-    windowX := IniRead(iniFile, "Window", "X", "")
-    windowY := IniRead(iniFile, "Window", "Y", "")
-
-    if (snapMode != "None") {
-        mainGui.Show("AutoSize Hide")
-        ApplySnap()
-        mainGui.Show()
-    } else if (windowX != "" && windowY != "") {
-        mainGui.Show("AutoSize x" windowX " y" windowY)
-    } else {
-        mainGui.Show("AutoSize")
-    }
-
+    ShowPositionedDock()
     ApplyMainOpacity()
 }
 
 RebuildGuiKeepPosition(message := "", animate := false, oldHeight := 0) {
-    global mainGui, snapMode, statusText
+    global mainGui, statusText
 
-    x := ""
-    y := ""
+    RememberDockPosition()
 
-    try mainGui.GetPos(&x, &y, &w, &h)
-
-    if (oldHeight = 0)
-        oldHeight := h
+    if oldHeight = 0 {
+        try {
+            if !DllCall("User32\IsIconic", "Ptr", mainGui.Hwnd, "Int")
+                mainGui.GetPos(,,, &oldHeight)
+        }
+    }
 
     BuildGui()
-
-    if (snapMode != "None") {
-        mainGui.Show("AutoSize Hide")
-        ApplySnap()
-        mainGui.Show()
-    } else if (x != "" && y != "") {
-        mainGui.Show("AutoSize x" x " y" y)
-    } else {
-        mainGui.Show("AutoSize")
-    }
+    ShowPositionedDock()
 
     ApplyMainOpacity()
 
-    try mainGui.GetPos(&newX, &newY, &newW, &newH)
+    newH := 0
+    try mainGui.GetPos(,,, &newH)
 
     if (animate && oldHeight > 0 && newH > oldHeight) {
         mainGui.Move(,,, oldHeight)
